@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLA University - Assessment Portal Simulation</title>
+  <style>
+    body {
+      background-color: #2b3a4a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    .top-navbar {
+      background: #1e3a8a;
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .main-card {
+      background: white;
+      border-radius: 0 0 16px 16px;
+      padding: 40px;
+      min-height: 500px;
+      position: relative;
+    }
+    .timer-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .timer-badge {
+      font-weight: 700;
+      font-size: 18px;
+      color: #333;
+    }
+    .question-nav {
+      display: flex;
+      gap: 8px;
+    }
+    .q-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-pill.active {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+    .quiz-question-box {
+      margin-top: 30px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #1e293b;
+    }
+    .question-heading {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .options-text-block {
+      margin: 12px 0 24px 0;
+      line-height: 2;
+    }
+    .radio-select-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 30px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .radio-select-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .bottom-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 60px;
+    }
+    .btn-save-next {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-save-next:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-navbar">
+    <div>
+      <strong>GLA University</strong> | Mathura Campus | B.Tech. - CS (AIML) : III Sem.
+    </div>
+    <div>
+      Student: Test User (12515500127)
+    </div>
+  </div>
+
+  <div class="main-card">
+    <div class="timer-container">
+      <div class="timer-badge">0d : 0h : 8m : 58s</div>
+      <div class="question-nav">
+        <div class="q-pill active" onclick="switchQuestion(1)">1</div>
+        <div class="q-pill" onclick="switchQuestion(2)">2</div>
+        <div class="q-pill" onclick="switchQuestion(3)">3</div>
+      </div>
+    </div>
+
+    <!-- Question Container (GLA University Structure) -->
+    <div id="quiz-question-container" class="quiz-question-box">
+      <div id="q-content">
+        <div class="question-heading">1 :</div>
+        <p>What is the purpose of a T-test in statistics?</p>
+        <div class="options-text-block">
+          A) To compare means between groups<br>
+          B) To calculate variances<br>
+          C) To assess linear relationships<br>
+          D) To determine frequency distributions
+        </div>
+
+        <div class="radio-select-row">
+          <span>Select Answer :</span>
+          <label><input type="radio" name="ans_group" value="A"> A</label>
+          <label><input type="radio" name="ans_group" value="B"> B</label>
+          <label><input type="radio" name="ans_group" value="C"> C</label>
+          <label><input type="radio" name="ans_group" value="D"> D</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <button class="btn-save-next" onclick="nextQuestion()">Save & Next</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        num: 1,
+        heading: "1 :",
+        text: "What is the purpose of a T-test in statistics?",
+        options: [
+          "A) To compare means between groups",
+          "B) To calculate variances",
+          "C) To assess linear relationships",
+          "D) To determine frequency distributions"
+        ]
+      },
+      {
+        num: 2,
+        heading: "2 :",
+        text: "Which data structure follows the LIFO (Last In, First Out) principle?",
+        options: [
+          "A) Queue",
+          "B) Stack",
+          "C) Linked List",
+          "D) Binary Tree"
+        ]
+      },
+      {
+        num: 3,
+        heading: "3 :",
+        text: "What is the time complexity of searching an element in a balanced Binary Search Tree (AVL tree)?",
+        options: [
+          "A) O(1)",
+          "B) O(n)",
+          "C) O(log n)",
+          "D) O(n log n)"
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const q = questions[idx];
+      const container = document.getElementById('q-content');
+      container.innerHTML = `
+        <div class="question-heading">${q.heading}</div>
+        <p>${q.text}</p>
+        <div class="options-text-block">
+          ${q.options.join('<br>')}
+        </div>
+        <div class="radio-select-row">
+          <span>Select Answer :</span>
+          <label><input type="radio" name="ans_group" value="A"> A</label>
+          <label><input type="radio" name="ans_group" value="B"> B</label>
+          <label><input type="radio" name="ans_group" value="C"> C</label>
+          <label><input type="radio" name="ans_group" value="D"> D</label>
+        </div>
+      `;
+
+      document.querySelectorAll('.q-pill').forEach((pill, pIdx) => {
+        pill.classList.toggle('active', pIdx === idx);
+      });
+    }
+
+    function switchQuestion(num) {
+      renderQuestion(num - 1);
+    }
+
+    function nextQuestion() {
+      const nextIdx = (currentIdx + 1) % questions.length;
+      renderQuestion(nextIdx);
+    }
+  </script>
+</body>
+</html>

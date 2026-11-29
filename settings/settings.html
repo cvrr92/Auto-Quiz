@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quiz Assistant - Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">✨</div>
+        <div class="brand-text">
+          <h2>AI Quiz Assistant</h2>
+          <span>Multi-Provider AI Edition</span>
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <a href="#api-section" class="nav-item active">🔑 AI Provider & API Keys</a>
+        <a href="#portal-section" class="nav-item">🏫 Quiz Portal Settings</a>
+        <a href="#behavior-section" class="nav-item">⚡ Scanner &amp; Display</a>
+        <a href="#security-section" class="nav-item">🛡️ Security &amp; Privacy</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="version-tag">Version 2.0.0 (Multi-AI)</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="content-container">
+
+        <!-- Header -->
+        <header class="page-header">
+          <h1>Extension Settings</h1>
+          <p class="subtitle">Choose your preferred AI provider and add your API key. All keys are stored locally on your device.</p>
+        </header>
+
+        <!-- Notification Banner -->
+        <div id="status-banner" class="status-banner hidden"></div>
+
+        <!-- Section 1: AI Provider Selection + API Keys -->
+        <section id="api-section" class="card">
+          <div class="card-header">
+            <div class="card-icon">🔑</div>
+            <div>
+              <h2>AI Provider &amp; API Keys</h2>
+              <p>Select your preferred AI provider, add your key, and pick a model.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+
+            <!-- Provider tabs -->
+            <div class="provider-tabs" id="provider-tabs">
+              <button class="provider-tab active" data-provider="gemini">
+                <span class="tab-icon">🔵</span>
+                <span class="tab-name">Gemini</span>
+              </button>
+              <button class="provider-tab" data-provider="deepseek">
+                <span class="tab-icon">🌊</span>
+                <span class="tab-name">DeepSeek</span>
+              </button>
+              <button class="provider-tab" data-provider="claude">
+                <span class="tab-icon">🟠</span>
+                <span class="tab-name">Claude</span>
+              </button>
+              <button class="provider-tab" data-provider="openai">
+                <span class="tab-icon">🟢</span>
+                <span class="tab-name">ChatGPT</span>
+              </button>
+            </div>
+
+            <!-- Active-provider indicator -->
+            <div class="active-provider-row">
+              <span class="active-provider-label">Currently active:</span>
+              <span id="active-provider-badge" class="provider-badge gemini-badge">🔵 Google Gemini</span>
+              <span class="active-hint">Tabs only configure keys — use "Set as Active" to switch provider.</span>
+            </div>
+
+            <!-- Per-provider panels (shown one at a time) -->
+            <!-- GEMINI panel -->
+            <div class="provider-panel" id="panel-gemini">
+              <div class="provider-panel-header gemini-header">
+                <span>🔵 Google Gemini</span>
+                <button class="btn btn-set-active" id="set-active-gemini">✅ Set as Active Provider</button>
+              </div>
+              <div class="form-group">
+                <label for="key-gemini">Google AI Studio API Key</label>
+                <div class="input-with-button">
+                  <input type="password" id="key-gemini" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
+                  <button type="button" class="btn btn-secondary icon-btn toggle-vis" data-target="key-gemini">👁️</button>
+                </div>
+                <small class="form-hint">Get your key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a></small>
+              </div>
+              <div class="form-group">
+                <label for="model-gemini">Model</label>
+                <select id="model-gemini" class="form-control">
+                  <option value="gemini-2.0-flash">Gemini 2.0 Flash ★ Recommended</option>
+                  <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                  <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                </select>
+                <small class="form-hint">Available models are auto-fetched when you test the connection.</small>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-primary save-provider-btn" data-provider="gemini">💾 Save Key</button>
+                <button class="btn btn-accent test-provider-btn" data-provider="gemini">⚡ Test Connection</button>
+                <button class="btn btn-danger remove-provider-btn" data-provider="gemini">🗑️ Remove Key</button>
+              </div>
+              <div class="test-result-box hidden" id="result-gemini">
+                <div class="result-icon"></div>
+                <div class="result-message"></div>
+              </div>
+            </div>
+
+            <!-- DEEPSEEK panel -->
+            <div class="provider-panel hidden" id="panel-deepseek">
+              <div class="provider-panel-header deepseek-header">
+                <span>🌊 DeepSeek</span>
+                <button class="btn btn-set-active" id="set-active-deepseek">✅ Set as Active Provider</button>
+              </div>
+              <div class="form-group">
+                <label for="key-deepseek">DeepSeek API Key</label>
+                <div class="input-with-button">
+                  <input type="password" id="key-deepseek" placeholder="sk-..." autocomplete="off" spellcheck="false">
+                  <button type="button" class="btn btn-secondary icon-btn toggle-vis" data-target="key-deepseek">👁️</button>
+                </div>
+                <small class="form-hint">Get your key at <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com/api_keys</a></small>
+              </div>
+              <div class="form-group">
+                <label for="model-deepseek">Model</label>
+                <select id="model-deepseek" class="form-control">
+                  <option value="deepseek-chat">DeepSeek V3 (Chat) ★ Recommended</option>
+                  <option value="deepseek-reasoner">DeepSeek R1 (Reasoner)</option>
+                </select>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-primary save-provider-btn" data-provider="deepseek">💾 Save Key</button>
+                <button class="btn btn-accent test-provider-btn" data-provider="deepseek">⚡ Test Connection</button>
+                <button class="btn btn-danger remove-provider-btn" data-provider="deepseek">🗑️ Remove Key</button>
+              </div>
+              <div class="test-result-box hidden" id="result-deepseek">
+                <div class="result-icon"></div>
+                <div class="result-message"></div>
+              </div>
+            </div>
+
+            <!-- CLAUDE panel -->
+            <div class="provider-panel hidden" id="panel-claude">
+              <div class="provider-panel-header claude-header">
+                <span>🟠 Anthropic Claude</span>
+                <button class="btn btn-set-active" id="set-active-claude">✅ Set as Active Provider</button>
+              </div>
+              <div class="form-group">
+                <label for="key-claude">Anthropic API Key</label>
+                <div class="input-with-button">
+                  <input type="password" id="key-claude" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+                  <button type="button" class="btn btn-secondary icon-btn toggle-vis" data-target="key-claude">👁️</button>
+                </div>
+                <small class="form-hint">Get your key at <a href="https://console.anthropic.com/keys" target="_blank" rel="noopener">console.anthropic.com/keys</a></small>
+              </div>
+              <div class="form-group">
+                <label for="model-claude">Model</label>
+                <select id="model-claude" class="form-control">
+                  <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku ★ Recommended (fastest)</option>
+                  <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+                  <option value="claude-3-opus-20240229">Claude 3 Opus (most powerful)</option>
+                </select>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-primary save-provider-btn" data-provider="claude">💾 Save Key</button>
+                <button class="btn btn-accent test-provider-btn" data-provider="claude">⚡ Test Connection</button>
+                <button class="btn btn-danger remove-provider-btn" data-provider="claude">🗑️ Remove Key</button>
+              </div>
+              <div class="test-result-box hidden" id="result-claude">
+                <div class="result-icon"></div>
+                <div class="result-message"></div>
+              </div>
+            </div>
+
+            <!-- OPENAI panel -->
+            <div class="provider-panel hidden" id="panel-openai">
+              <div class="provider-panel-header openai-header">
+                <span>🟢 OpenAI ChatGPT</span>
+                <button class="btn btn-set-active" id="set-active-openai">✅ Set as Active Provider</button>
+              </div>
+              <div class="form-group">
+                <label for="key-openai">OpenAI API Key</label>
+                <div class="input-with-button">
+                  <input type="password" id="key-openai" placeholder="sk-..." autocomplete="off" spellcheck="false">
+                  <button type="button" class="btn btn-secondary icon-btn toggle-vis" data-target="key-openai">👁️</button>
+                </div>
+                <small class="form-hint">Get your key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a></small>
+              </div>
+              <div class="form-group">
+                <label for="model-openai">Model</label>
+                <select id="model-openai" class="form-control">
+                  <option value="gpt-4o-mini">GPT-4o Mini ★ Recommended (fast &amp; affordable)</option>
+                  <option value="gpt-4o">GPT-4o (most capable)</option>
+                  <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                  <option value="gpt-3.5-turbo">GPT-3.5 Turbo (legacy)</option>
+                </select>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-primary save-provider-btn" data-provider="openai">💾 Save Key</button>
+                <button class="btn btn-accent test-provider-btn" data-provider="openai">⚡ Test Connection</button>
+                <button class="btn btn-danger remove-provider-btn" data-provider="openai">🗑️ Remove Key</button>
+              </div>
+              <div class="test-result-box hidden" id="result-openai">
+                <div class="result-icon"></div>
+                <div class="result-message"></div>
+              </div>
+            </div>
+
+            <!-- Key status overview -->
+            <div class="keys-overview">
+              <div class="keys-overview-title">🗝️ Saved Keys Overview</div>
+              <div class="keys-grid">
+                <div class="key-status-item" id="kstatus-gemini">
+                  <span class="ks-icon">🔵</span>
+                  <span class="ks-name">Gemini</span>
+                  <span class="ks-badge missing" id="kbadge-gemini">No Key</span>
+                </div>
+                <div class="key-status-item" id="kstatus-deepseek">
+                  <span class="ks-icon">🌊</span>
+                  <span class="ks-name">DeepSeek</span>
+                  <span class="ks-badge missing" id="kbadge-deepseek">No Key</span>
+                </div>
+                <div class="key-status-item" id="kstatus-claude">
+                  <span class="ks-icon">🟠</span>
+                  <span class="ks-name">Claude</span>
+                  <span class="ks-badge missing" id="kbadge-claude">No Key</span>
+                </div>
+                <div class="key-status-item" id="kstatus-openai">
+                  <span class="ks-icon">🟢</span>
+                  <span class="ks-name">ChatGPT</span>
+                  <span class="ks-badge missing" id="kbadge-openai">No Key</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Section 2: Portal Presets -->
+        <section id="portal-section" class="card">
+          <div class="card-header">
+            <div class="card-icon">🏫</div>
+            <div>
+              <h2>Quiz Portal Detection</h2>
+              <p>Tailor detection heuristics for your university or testing portal.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="portal-preset-select">Portal Profile</label>
+              <select id="portal-preset-select" class="form-control">
+                <option value="auto">Automatic Detection (Smart auto-switch)</option>
+                <option value="gla_university">GLA University Portal (student.glauniversity.in)</option>
+                <option value="moodle">Moodle / Canvas LMS</option>
+                <option value="google_forms">Google Forms</option>
+                <option value="generic">Generic Heuristic (All web portals)</option>
+              </select>
+              <small class="form-hint">Specialized parsers handle unique layout formats.</small>
+            </div>
+            <div class="action-row">
+              <button id="save-portal-btn" class="btn btn-primary">💾 Save Portal Settings</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Scanner & Display Preferences -->
+        <section id="behavior-section" class="card">
+          <div class="card-header">
+            <div class="card-icon">⚡</div>
+            <div>
+              <h2>Scanner &amp; Display Preferences</h2>
+              <p>Configure highlighting and on-screen widgets.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <strong>Floating In-Page Assistant Widget</strong>
+                <p>Displays an on-screen collapsible widget directly inside quiz pages.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enable-sidebar-toggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <strong>Highlight Suggested Answer on Page</strong>
+                <p>Applies a subtle green border and badge to the suggested correct option.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="auto-highlight-toggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <strong>Auto-Scan on Question Navigation (SPA Observer)</strong>
+                <p>Automatically detects newly loaded questions when navigating between questions.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="auto-scan-toggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="action-row">
+              <button id="save-behavior-btn" class="btn btn-primary">💾 Save Preferences</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Security & Privacy Notice -->
+        <section id="security-section" class="card">
+          <div class="card-header">
+            <div class="card-icon">🛡️</div>
+            <div>
+              <h2>Security &amp; Architectural Notice</h2>
+              <p>Important security disclosure regarding client-side API keys and exams.</p>
+            </div>
+          </div>
+          <div class="card-body security-body">
+            <div class="security-callout">
+              <h4>🔒 Local Storage Security</h4>
+              <p>All API keys (Gemini, DeepSeek, Claude, OpenAI) are stored exclusively in <code>chrome.storage.local</code> on your device. All AI requests are handled by the background service worker. Keys are <strong>never</strong> injected into webpage DOMs or exposed to website scripts.</p>
+            </div>
+            <div class="security-callout warning">
+              <h4>⚠️ Production Distribution Note</h4>
+              <p>In client-side Chrome extensions, storage is accessible to any user with administrative access to the machine. For enterprise deployment, proxy requests through a dedicated backend server to enforce authentication and keep master API keys server-side.</p>
+            </div>
+            <div class="security-callout info">
+              <h4>🎓 Academic Integrity &amp; Ethics</h4>
+              <p>AI Quiz Assistant is designed for study preparation, self-assessment, and revision. Do not use this tool on proctored or closed-book examinations in violation of your institution's academic honor code. The extension strictly refrains from auto-clicking or submitting answers.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

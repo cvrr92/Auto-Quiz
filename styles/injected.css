@@ -1,0 +1,579 @@
+/**
+ * AI Quiz Assistant - Injected In-Page Styles
+ * IMPORTANT: Root must keep pointer-events:auto for drag (setPointerCapture) to work.
+ * The panel blocks quiz page clicks only where it visually exists.
+ * Transparent areas are handled via panel's exact size and position.
+ */
+
+/* ==========================================================================
+   DOM In-Page Option Highlights & Badges
+   ========================================================================== */
+
+.ai-quiz-highlighted-option {
+  position: relative !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+  outline: 2px solid #10b981 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  padding: 4px 8px !important;
+}
+
+.ai-quiz-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 8px !important;
+  margin-left: 8px !important;
+  border-radius: 9999px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2) !important;
+  animation: ai-quiz-fade-in 0.3s ease-out !important;
+}
+
+.ai-quiz-badge-success {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.ai-quiz-badge-uncertain {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: #ffffff !important;
+}
+
+.ai-quiz-sparkle {
+  font-size: 11px !important;
+}
+
+/* In-Page Inline Explanation Box */
+.ai-quiz-explanation-box {
+  margin-top: 14px !important;
+  margin-bottom: 14px !important;
+  padding: 12px 16px !important;
+  background: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  border-left: 4px solid #38bdf8 !important;
+  border-radius: 8px !important;
+  color: #f1f5f9 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+  animation: ai-quiz-slide-down 0.3s ease-out !important;
+  overflow: hidden !important;
+}
+
+.ai-quiz-exp-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 8px !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.ai-quiz-exp-title {
+  font-weight: 700 !important;
+  color: #38bdf8 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.ai-quiz-exp-confidence {
+  font-size: 11px !important;
+  padding: 2px 7px !important;
+  background: rgba(56, 189, 248, 0.15) !important;
+  color: #38bdf8 !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+
+.ai-quiz-exp-body {
+  color: #cbd5e1 !important;
+}
+
+/* "Save & Next" button injected in explanation box */
+.ai-quiz-save-next-btn {
+  margin-left: auto !important;
+  padding: 5px 14px !important;
+  background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.4) !important;
+  white-space: nowrap !important;
+}
+
+.ai-quiz-save-next-btn:hover {
+  filter: brightness(1.15) !important;
+}
+
+/* ==========================================================================
+   Root container
+   MUST keep pointer-events:auto — setPointerCapture() requires the element
+   to receive pointer events. The pill and panel are sized exactly, so they
+   only block clicks where they visually appear.
+   ========================================================================== */
+
+#ai-quiz-assistant-root {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  pointer-events: auto !important;
+  /* Width = pill width; actual panel is absolutely positioned above */
+  width: fit-content !important;
+  height: fit-content !important;
+}
+
+/* While dragging: visual feedback only */
+#ai-quiz-assistant-root.ai-quiz-dragging {
+  opacity: 0.9 !important;
+  transition: none !important;
+  cursor: grabbing !important;
+}
+
+/* During drag freeze children to prevent misclicks — root stays auto */
+#ai-quiz-assistant-root.ai-quiz-dragging * {
+  pointer-events: none !important;
+  cursor: grabbing !important;
+}
+
+/* ==========================================================================
+   Trigger Pill
+   ========================================================================== */
+
+.ai-quiz-pill {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 16px !important;
+  background: linear-gradient(135deg, #1e1b4b, #312e81) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(129, 140, 248, 0.4) !important;
+  border-radius: 9999px !important;
+  cursor: grab !important;
+  touch-action: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 12px rgba(99, 102, 241, 0.35) !important;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.25s !important;
+  backdrop-filter: blur(8px) !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.ai-quiz-pill:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.5) !important;
+  border-color: #818cf8 !important;
+}
+
+.ai-quiz-pill:active {
+  cursor: grabbing !important;
+}
+
+.ai-quiz-pill-sparkle {
+  font-size: 16px !important;
+  animation: ai-quiz-spin 4s infinite linear !important;
+}
+
+.ai-quiz-pill-text {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+}
+
+.ai-quiz-pill-badge {
+  background: #38bdf8 !important;
+  color: #0f172a !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  padding: 2px 7px !important;
+  border-radius: 9999px !important;
+}
+
+.ai-quiz-pill-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Sidebar Panel
+   Positioned absolutely above the pill. Sized exactly — no transparent
+   overflow that would eat page clicks.
+   ========================================================================== */
+
+.ai-quiz-panel {
+  position: absolute !important;
+  bottom: calc(100% + 8px) !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 360px !important;
+  max-width: 92vw !important;
+  height: 540px !important;
+  max-height: 80vh !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.15) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  animation: ai-quiz-scale-up 0.25s ease-out !important;
+  pointer-events: auto !important;
+}
+
+.ai-quiz-panel.ai-quiz-collapsed {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Header (drag handle for the panel)
+   ========================================================================== */
+
+.ai-quiz-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 14px 16px !important;
+  background: #1e293b !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  cursor: grab !important;
+  touch-action: none !important;
+  flex-shrink: 0 !important;
+}
+
+.ai-quiz-header:active {
+  cursor: grabbing !important;
+}
+
+.ai-quiz-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.ai-quiz-logo {
+  font-size: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+  border-radius: 8px !important;
+  pointer-events: none !important;
+}
+
+.ai-quiz-title {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  line-height: 1.2 !important;
+  pointer-events: none !important;
+}
+
+.ai-quiz-subtitle {
+  font-size: 10px !important;
+  color: #38bdf8 !important;
+  font-weight: 500 !important;
+  pointer-events: none !important;
+}
+
+.ai-quiz-icon-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  padding: 6px !important;
+  border-radius: 6px !important;
+  transition: all 0.2s !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.ai-quiz-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   Toolbar
+   ========================================================================== */
+
+.ai-quiz-toolbar {
+  display: flex !important;
+  gap: 6px !important;
+  padding: 10px 12px !important;
+  background: #111827 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  flex-wrap: wrap !important;
+  flex-shrink: 0 !important;
+}
+
+.ai-quiz-btn {
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  padding: 7px 10px !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.ai-quiz-btn:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+.ai-quiz-btn-primary {
+  flex: 1 !important;
+  background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+  color: #ffffff !important;
+}
+
+.ai-quiz-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.15) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
+}
+
+.ai-quiz-btn-secondary {
+  background: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+.ai-quiz-btn-secondary:hover:not(:disabled) {
+  background: #475569 !important;
+}
+
+/* ▶ Start button */
+.ai-quiz-btn-start {
+  background: linear-gradient(135deg, #059669, #10b981) !important;
+  color: #ffffff !important;
+}
+
+.ai-quiz-btn-start:hover:not(:disabled) {
+  filter: brightness(1.12) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45) !important;
+}
+
+/* ⏹ Stop button */
+.ai-quiz-btn-stop {
+  background: linear-gradient(135deg, #dc2626, #ef4444) !important;
+  color: #ffffff !important;
+  animation: ai-quiz-pulse-stop 1.2s ease-in-out infinite !important;
+}
+
+.ai-quiz-btn-stop:hover {
+  filter: brightness(1.12) !important;
+}
+
+/* Clear/icon button */
+.ai-quiz-btn-icon {
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+  padding: 7px 9px !important;
+}
+
+.ai-quiz-btn-icon:hover {
+  background: #334155 !important;
+}
+
+/* ==========================================================================
+   Status Bar
+   ========================================================================== */
+
+.ai-quiz-status-bar {
+  padding: 6px 14px !important;
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  background: #0b0f19 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  flex-shrink: 0 !important;
+  line-height: 1.4 !important;
+  min-height: 26px !important;
+}
+
+/* ==========================================================================
+   Question List
+   ========================================================================== */
+
+.ai-quiz-question-list {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.ai-quiz-question-list::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.ai-quiz-question-list::-webkit-scrollbar-thumb {
+  background: #334155 !important;
+  border-radius: 4px !important;
+}
+
+.ai-quiz-empty-state {
+  text-align: center !important;
+  color: #64748b !important;
+  font-size: 13px !important;
+  margin: auto !important;
+  padding: 20px !important;
+  line-height: 1.6 !important;
+}
+
+/* ==========================================================================
+   Question Card
+   ========================================================================== */
+
+.ai-quiz-card {
+  background: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  transition: border-color 0.2s !important;
+}
+
+.ai-quiz-card:hover {
+  border-color: rgba(56, 189, 248, 0.3) !important;
+}
+
+.ai-quiz-card-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 8px !important;
+}
+
+.ai-quiz-card-num {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.1) !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+}
+
+.ai-quiz-card-state   { font-size: 11px !important; color: #94a3b8 !important; }
+.ai-quiz-state-loading { color: #fbbf24 !important; }
+.ai-quiz-state-success { color: #34d399 !important; font-weight: 600 !important; }
+.ai-quiz-state-error   { color: #f87171 !important; }
+
+.ai-quiz-card-question {
+  font-size: 12px !important;
+  color: #f1f5f9 !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  margin-bottom: 8px !important;
+}
+
+.ai-quiz-card-options {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin-bottom: 8px !important;
+}
+
+.ai-quiz-card-opt {
+  font-size: 11px !important;
+  color: #cbd5e1 !important;
+  padding: 4px 8px !important;
+  background: rgba(15, 23, 42, 0.5) !important;
+  border-radius: 6px !important;
+  border-left: 2px solid transparent !important;
+}
+
+.ai-quiz-opt-correct {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-left: 3px solid #10b981 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.ai-quiz-card-solution {
+  margin-top: 8px !important;
+  padding: 8px !important;
+  background: rgba(15, 23, 42, 0.8) !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+.ai-quiz-sol-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 4px !important;
+}
+
+.ai-quiz-sol-badge {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #10b981 !important;
+}
+
+.ai-quiz-sol-conf {
+  font-size: 10px !important;
+  color: #94a3b8 !important;
+}
+
+.ai-quiz-sol-exp {
+  font-size: 11px !important;
+  color: #cbd5e1 !important;
+  line-height: 1.4 !important;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes ai-quiz-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ai-quiz-slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ai-quiz-scale-up {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ai-quiz-spin {
+  0%   { transform: rotate(0deg); }
+  50%  { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ai-quiz-pulse-stop {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+  50%       { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+}

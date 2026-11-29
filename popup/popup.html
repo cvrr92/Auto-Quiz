@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quiz Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-icon">✨</div>
+        <div class="brand-info">
+          <h1>AI Quiz Assistant</h1>
+          <span class="brand-tag" id="popup-provider-tag">Multi-AI Edition</span>
+        </div>
+      </div>
+      <a href="../settings/settings.html" target="_blank" class="settings-link" title="Open Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </a>
+    </header>
+
+    <!-- API Status & Model Bar -->
+    <section class="status-bar">
+      <div class="api-status">
+        <span id="api-status-dot" class="status-dot dot-checking"></span>
+        <span id="api-status-text" class="status-text">Checking API...</span>
+      </div>
+      <div class="model-select-wrapper">
+        <select id="model-selector" class="model-select" title="Selected AI Model">
+          <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button id="scan-page-btn" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Scan Current Page</span>
+      </button>
+
+      <button id="solve-all-btn" class="btn btn-accent" disabled>
+        <span>✨ Solve with AI</span>
+      </button>
+
+      <button id="stop-scan-btn" class="btn btn-secondary" title="Clear highlights and stop">
+        <span>Stop / Clear</span>
+      </button>
+    </section>
+
+    <!-- Stats & Progress Indicator -->
+    <section class="stats-panel">
+      <div class="stat-item">
+        <span class="stat-label">Questions Detected</span>
+        <span id="detected-counter" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">AI Solved</span>
+        <span id="solved-counter" class="stat-value text-success">0</span>
+      </div>
+    </section>
+
+    <div id="progress-container" class="progress-container hidden">
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <span id="progress-text" class="progress-text">AI is analyzing questions...</span>
+    </div>
+
+    <!-- Questions Feed -->
+    <section class="results-container">
+      <div class="results-header">
+        <h2>Live Question Analysis</h2>
+        <span id="results-count" class="badge">0 questions</span>
+      </div>
+
+      <div id="results-list" class="results-list">
+        <div class="empty-state">
+          <div class="empty-icon">📝</div>
+          <p class="empty-title">No Quiz Questions Scanned</p>
+          <p class="empty-desc">Open a quiz or practice page (e.g. GLA University, Moodle, Google Forms) and click <strong>Scan Current Page</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-tip">💡 Highlighted in green directly on quiz page</span>
+      <button id="toggle-sidebar-btn" class="link-btn">Toggle In-Page Widget</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
